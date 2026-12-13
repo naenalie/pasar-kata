@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pasar Kata — bursa tempat kalimatmu menggerakkan harga</title>
+  <meta name="description" content="Bursa kata langsung: setiap kalimat yang kamu tulis membeli kata-kata di dalamnya, dan harganya bergerak untuk semua pengunjung.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 11l3-4 3 2 4-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Pasar Kata</h1>
+      <p>Bursa tempat kalimatmu menggerakkan harga.</p>
+    </div>
+    <dl class="ihk">
+      <dt>IHK <span class="hint">Indeks Harga Kata</span></dt>
+      <dd><span id="ihk-value">1000,00</span> <span id="ihk-change" class="chg">0,00%</span></dd>
+    </dl>
+    <p class="conn"><span id="conn-dot" class="dot"></span><span id="conn-text">menghubungkan…</span></p>
+  </header>
+
+  <div class="tape" aria-label="Harga terkini"><div id="tape" class="tape-track"></div></div>
+
+  <p id="sim-note" class="sim-note" hidden>Mode simulasi: server belum aktif, jadi pasar berjalan di browsermu dan diisi pengunjung tiruan. Kalimatmu tidak dilihat orang lain.</p>
+
+  <main>
+    <section class="order" aria-labelledby="order-h">
+      <h2 id="order-h">Tulis satu kalimat</h2>
+      <p class="lead">Setiap kata di kalimatmu kamu beli. Makin banyak orang menulis kata yang sama, makin naik harganya. Tanpa ditulis lagi, harganya turun pelan-pelan.</p>
+      <form id="order-form">
+        <label for="order-text" class="sr">Kalimat</label>
+        <textarea id="order-text" maxlength="280" rows="3" placeholder="contoh: hujan sore bikin pengen pisang goreng" required></textarea>
+        <div class="form-row">
+          <span id="order-count" class="muted">0/280</span>
+          <button type="submit" id="order-btn">Kirim order</button>
+        </div>
+      </form>
+      <div id="order-result" class="order-result" aria-live="polite"></div>
+    </section>
+
+    <section class="board" aria-label="Papan harga">
+      <div class="col"><h2>Naik tertinggi</h2><ol id="gainers" class="rows"></ol></div>
+      <div class="col"><h2>Turun terdalam</h2><ol id="losers" class="rows"></ol></div>
+      <div class="col"><h2>Paling ramai hari ini</h2><ol id="active" class="rows"></ol></div>
+      <div class="col"><h2>IPO terbaru</h2><ol id="newest" class="rows"></ol></div>
+    </section>
+
+    <section class="feed" aria-labelledby="feed-h">
+      <h2 id="feed-h">Buku order <span class="muted">langsung</span></h2>
+      <ol id="feed" class="feed-list"></ol>
+    </section>
+
+    <section class="detail" aria-labelledby="detail-h">
+      <h2 id="detail-h">Cek satu kata</h2>
+      <form id="search-form" class="search">
+        <label for="search-q" class="sr">Kata</label>
+        <input id="search-q" autocomplete="off" placeholder="ketik kata, misalnya kopi" maxlength="24">
+        <button type="submit">Lihat</button>
+      </form>
+      <ul id="suggest" class="suggest"></ul>
+      <div id="word" class="word"></div>
+    </section>
+
+    <section class="mine" aria-labelledby="mine-h">
+      <h2 id="mine-h">Lembar saham saya</h2>
+      <p class="lead">Kalimatmu adalah lembar saham. Harga belinya jumlah harga kata saat kamu menulis. Kalau orang lain kemudian menulis kata-katamu, nilainya naik.</p>
+      <ol id="mine" class="certs"></ol>
+      <form id="code-form" class="search">
+        <label for="code-q" class="sr">Kode lembar saham</label>
+        <input id="code-q" placeholder="punya kode? misalnya K7QM-2XPA" maxlength="9">
+        <button type="submit">Buka</button>
+      </form>
+    </section>
+
+    <section class="ranks" aria-labelledby="ranks-h">
+      <h2 id="ranks-h">Papan kalimat <span class="muted">7 hari terakhir</span></h2>
+      <div class="ranks-grid">
+        <div><h3>Paling cuan</h3><ol id="best" class="certs"></ol></div>
+        <div><h3>Paling boncos</h3><ol id="worst" class="certs"></ol></div>
+        <div><h3>Pendiri kata terbanyak</h3><ol id="founders" class="certs"></ol></div>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-h">
+      <h2 id="close-h">Laporan penutupan</h2>
+      <div id="close-report" class="muted">Pasar tutup buku tiap pukul 00.00 WIT. Laporan pertama muncul setelah penutupan pertama.</div>
+    </section>
+
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h">Aturan bursa</h2>
+      <ul>
+        <li><b>IPO.</b> Kata yang pertama kali ditulis masuk bursa di harga 100. Kalimat yang menulisnya jadi pendirinya.</li>
+        <li><b>Permintaan.</b> Tiap kata di kalimatmu menambah permintaan. Harga = 100 × (1 + permintaan/5)<sup>0,6</sup>.</li>
+        <li><b>Peluruhan.</b> Permintaan berkurang setengah setiap 3 jam kalau tidak ada yang menulis kata itu lagi.</li>
+        <li><b>Satu orang tidak bisa menggoreng harga.</b> Kata yang sama dari orang yang sama dalam 10 menit nilainya 1, ½, ⅓, dan seterusnya.</li>
+        <li><b>Auto reject (ARA).</b> Kata yang naik 50% dalam 5 menit disuspensi 10 menit. Selama suspensi, harganya beku.</li>
+        <li><b>Saham unggulan.</b> Kata yang sangat umum seperti <i>yang</i> dan <i>di</i> bergerak 5 kali lebih lambat.</li>
+        <li><b>Tutup buku.</b> Pukul 00.00 WIT harga hari ini jadi patokan besok dan laporan harian ditulis.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Pasar Kata. Server Node.js tanpa framework, SQLite, Server-Sent Events. <a href="https://github.com/naenalie/pasar-kata">Kode sumber</a></p>
+  </footer>
+
+  <a class="watermark" href="https://github.com/naenalie" aria-label="dibuat oleh naenalie">
+    <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
+      <g stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round">
+        <circle class="k-ear" cx="13" cy="22" r="11"/><circle class="k-ear" cx="51" cy="22" r="11"/>
+        <circle class="k-ear-in" cx="14" cy="23" r="5.5" stroke="none"/><circle class="k-ear-in" cx="50" cy="23" r="5.5" stroke="none"/>
+        <ellipse class="k-head" cx="32" cy="36" rx="20" ry="18"/>
+      </g>
+      <ellipse class="k-nose" cx="32" cy="38" rx="6" ry="7.5"/>
+      <ellipse cx="30" cy="35" rx="1.6" ry="2.2" fill="#fff" opacity=".7"/>
+      <circle class="k-eye" cx="22.5" cy="33" r="2.4"/><circle class="k-eye" cx="41.5" cy="33" r="2.4"/>
+      <ellipse class="k-cheek" cx="19" cy="41" rx="3.4" ry="2.2"/><ellipse class="k-cheek" cx="45" cy="41" rx="3.4" ry="2.2"/>
+      <path d="M29 47.5q3 2.4 6 0" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span>naenalie</span>
+  </a>
+
+  <script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

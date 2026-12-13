@@ -1,0 +1,19 @@
+# One-click deploy on Render (free web service). Render reads this file when
+# you choose "New > Blueprint" and pick this repository.
+services:
+  - type: web
+    name: pasar-kata
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server/main.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DB_PATH
+        value: ./data/pasar-kata.sqlite
+      - key: ALLOWED_ORIGINS
+        value: https://naenalie.github.io

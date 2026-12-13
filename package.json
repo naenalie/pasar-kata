@@ -1,0 +1,16 @@
+{
+  "name": "pasar-kata",
+  "version": "1.0.0",
+  "description": "A live stock market where every sentence visitors write buys the words in it.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "naenalie",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/main.js",
+    "dev": "node --watch server/main.js",
+    "test": "node --test test/*.test.js",
+    "experiment": "node --no-warnings scripts/experiment.js"
+  }
+}
