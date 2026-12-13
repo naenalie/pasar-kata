@@ -73,7 +73,7 @@ export class SimApi {
     this.mk = new Market(this.store, { onEvent: (type, p) => this.emit(type, p) });
     this.seed();
     this.timers = [
-      setInterval(() => this.visitor(), 4000),
+      setInterval(() => this.visitor(), 7000),
       setInterval(() => {
         const words = this.mk.decayTick();
         if (words.length) this.emit('ticks', { at: Date.now(), words, index: this.mk.index() });

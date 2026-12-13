@@ -80,8 +80,10 @@ function rows(id, list, right, empty) {
 
 function renderTape() {
   const items = [...prices.entries()].slice(-40);
-  $('tape').innerHTML = items.map(([w, v]) =>
+  const html = items.map(([w, v]) =>
     `<span><b>${esc(w.toUpperCase())}</b> ${money(v.price)} <span class="${dir(v.changePct)}">${signed(v.changePct)}</span></span>`).join('');
+  // Two copies so the tape loops without a gap; the second is hidden from screen readers.
+  $('tape').innerHTML = `<span class="tape-run">${html}</span><span class="tape-run" aria-hidden="true">${html}</span>`;
 }
 
 function addOrder(o, live) {

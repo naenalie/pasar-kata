@@ -6,7 +6,7 @@
   <title>Pasar Kata — bursa tempat kalimatmu menggerakkan harga</title>
   <meta name="description" content="Bursa kata langsung: setiap kalimat yang kamu tulis membeli kata-kata di dalamnya, dan harganya bergerak untuk semua pengunjung.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 11l3-4 3 2 4-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header class="top">
@@ -40,16 +40,16 @@
       <div id="order-result" class="order-result" aria-live="polite"></div>
     </section>
 
+    <section class="feed" aria-labelledby="feed-h">
+      <h2 id="feed-h">Buku order <span class="muted">langsung</span></h2>
+      <ol id="feed" class="feed-list"></ol>
+    </section>
+
     <section class="board" aria-label="Papan harga">
       <div class="col"><h2>Naik tertinggi</h2><ol id="gainers" class="rows"></ol></div>
       <div class="col"><h2>Turun terdalam</h2><ol id="losers" class="rows"></ol></div>
       <div class="col"><h2>Paling ramai hari ini</h2><ol id="active" class="rows"></ol></div>
       <div class="col"><h2>IPO terbaru</h2><ol id="newest" class="rows"></ol></div>
-    </section>
-
-    <section class="feed" aria-labelledby="feed-h">
-      <h2 id="feed-h">Buku order <span class="muted">langsung</span></h2>
-      <ol id="feed" class="feed-list"></ol>
     </section>
 
     <section class="detail" aria-labelledby="detail-h">
@@ -122,6 +122,6 @@
     <span>naenalie</span>
   </a>
 
-  <script type="module" src="js/app.js?v=1"></script>
+  <script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
